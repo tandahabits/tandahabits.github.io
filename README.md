@@ -12,6 +12,7 @@ privacy/              Política de privacidad: en.html, es.html, ca.html, fr.htm
 robots.txt            Permite buscadores y asistentes de IA
 sitemap.xml           Las cuatro páginas, enlazadas entre sí con hreflang
 .nojekyll             Hace que GitHub Pages sirva los archivos tal cual
+google0370b1e64bb932b9.html  Verificación de Google Search Console: no borrar
 ```
 
 ## Publicar
