@@ -157,12 +157,15 @@
         <span>Tanda</span>
       </a>
       <nav aria-label="Idioma">
-        <ul class="languages">
-          <li><a href="/" hreflang="en" lang="en" aria-label="English">EN</a></li>
-          <li><a href="/es/" hreflang="es" lang="es" aria-label="Español">ES</a></li>
-          <li><a href="/ca/" hreflang="ca" lang="ca" aria-label="Català" aria-current="page">CA</a></li>
-          <li><a href="/fr/" hreflang="fr" lang="fr" aria-label="Français">FR</a></li>
-        </ul>
+        <details class="language-menu">
+          <summary aria-label="Idioma: Català"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.75"/><path d="M3.5 12h17M12 3.25c2.4 2.4 3.6 5.3 3.6 8.75s-1.2 6.35-3.6 8.75c-2.4-2.4-3.6-5.3-3.6-8.75s1.2-6.35 3.6-8.75Z"/></svg></summary>
+          <ul>
+            <li><a href="/" hreflang="en" lang="en">English</a></li>
+            <li><a href="/es/" hreflang="es" lang="es">Español</a></li>
+            <li><a href="/ca/" hreflang="ca" lang="ca" aria-current="page">Català</a></li>
+            <li><a href="/fr/" hreflang="fr" lang="fr">Français</a></li>
+          </ul>
+        </details>
       </nav>
       <a class="header-download" href="https://apps.apple.com/app/id6832764174">Descarregar</a>
     </div>
@@ -212,16 +215,16 @@
             <text x="30" y="47">1/5</text>
           </svg>
           <h2><span>Toca per sumar.</span> <span>Mantén i fet.</span></h2>
-          <p>Un toc suma una repetició: un got d’aigua, una pàgina més. Mantén premut i l’hàbit queda completat. T’has passat? Al comptador pots restar, reiniciar o saltar-te el dia.</p>
+          <p>Toca un hàbit de la llista i sumes una repetició: un got d’aigua, una pàgina més. Mantén-lo premut i queda completat. T’has passat? Als tres punts pots restar, reiniciar o saltar-te el dia.</p>
           <p>Els hàbits que avui descansen passen a una llista plegable, perquè només vegis el que toca.</p>
         </div>
-        <div class="feature-media from-bottom" style="--show: 1.34">
+        <div class="feature-media from-bottom" style="--show: 1.56">
           <div class="phone">
-            <img src="/assets/images/ca/tanda-habit-repetition-counter.webp"
-                 srcset="/assets/images/ca/tanda-habit-repetition-counter-600.webp 600w, /assets/images/ca/tanda-habit-repetition-counter.webp 900w"
+            <img src="/assets/images/ca/tanda-habit-tracker-ios-home.webp"
+                 srcset="/assets/images/ca/tanda-habit-tracker-ios-home-600.webp 600w, /assets/images/ca/tanda-habit-tracker-ios-home.webp 900w"
                  sizes="(min-width: 1154px) 300px, (min-width: 768px) 26vw, 268px"
                  width="900" height="1955" loading="lazy" decoding="async"
-                 alt="Comptador ràpid de Tanda, l’app de control d’hàbits: Llegir a 8 de 10 repeticions, amb botons per sumar, restar, reiniciar i completar">
+                 alt="Llista d’hàbits de Tanda: cada targeta mostra les repeticions, la línia de progrés i un botó de tres punts, amb Llegir a 8 de 10, Beure aigua a 6 de 8 i Córrer a 1 d’1">
           </div>
         </div>
       </article>
@@ -344,7 +347,6 @@
       <div class="wrap">
         <div class="section-intro">
           <h2>Preguntes freqüents</h2>
-          <p>Algun altre dubte? Escriu a <a class="text-link" href="mailto:cesc.maynes@gmail.com">cesc.maynes@gmail.com</a></p>
         </div>
         <div class="questions">
           <details>
@@ -417,5 +419,19 @@
     </footer>
 
   </div>
+  <script>
+    // Closes the language menu with a tap outside it or the Escape key.
+    (function (menu) {
+      document.addEventListener("pointerdown", function (event) {
+        if (!menu.contains(event.target)) menu.open = false;
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && menu.open) {
+          menu.open = false;
+          menu.querySelector("summary").focus();
+        }
+      });
+    })(document.querySelector(".language-menu"));
+  </script>
 </body>
 </html>

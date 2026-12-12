@@ -2,9 +2,9 @@
    Tanda: shared stylesheet for the four language versions.
 
    1. Tokens          5. Phone frame      9. Closing call and footer
-   2. Base            6. Features        10. Wider screens
-   3. Header          7. Why Tanda       11. Motion (optional, CSS only)
-   4. Hero            8. Questions
+   2. Base            6. Features        10. Privacy policy
+   3. Header          7. Why Tanda       11. Wider screens
+   4. Hero            8. Questions       12. Motion (optional, CSS only)
 
    Written mobile-first: everything outside a media query is the iPhone layout.
    ========================================================================== */
@@ -154,38 +154,78 @@ a {
   border-radius: 23%;
 }
 
-.languages {
-  display: flex;
-  align-items: center;
-  font-size: 0.8125rem;
-  color: var(--muted);
+/* A quiet globe that opens the list of languages. Native <details>, so it also
+   works without JavaScript. */
+.site-header .wrap {
+  position: relative; /* on a phone the list lines up with the page margin */
 }
 
-/* The dots between languages are decoration, so they live in CSS. */
-.languages li + li::before {
-  content: "·";
-  color: var(--muted);
-}
-
-.languages li {
-  display: flex;
-  align-items: center;
-}
-
-.languages a {
+.language-menu summary {
   display: grid;
   place-items: center;
-  min-width: 28px;
-  min-height: 44px;
+  width: 44px;
+  height: 44px;
+  color: var(--muted);
+  cursor: pointer;
+  list-style: none;
 }
 
-.languages a:hover,
-.languages a[aria-current] {
+.language-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.language-menu summary:hover,
+.language-menu[open] summary {
   color: var(--ink);
 }
 
-.languages a[aria-current] {
+.language-menu svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.language-menu ul {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: max(var(--gutter), env(safe-area-inset-right));
+  min-width: 176px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.language-menu a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding-inline: 12px;
+  border-radius: 10px;
+  font-size: 0.9375rem;
+}
+
+.language-menu a:hover {
+  background: var(--soft);
+}
+
+.language-menu a[aria-current] {
   font-weight: 600;
+}
+
+/* Tick next to the language you are reading. */
+.language-menu a[aria-current]::after {
+  content: "";
+  width: 6px;
+  height: 11px;
+  margin: -3px 4px 0 0;
+  border: solid currentColor;
+  border-width: 0 1.75px 1.75px 0;
+  transform: rotate(45deg);
 }
 
 .header-download {
@@ -210,10 +250,6 @@ a {
 }
 
 @media (max-width: 374px) {
-  .brand span {
-    display: none;
-  }
-
   .hero .store-button,
   .closing .store-button {
     gap: 8px;
@@ -229,7 +265,7 @@ a {
 .hero {
   border-bottom: 1px solid var(--line);
   overflow: hidden; /* fallback */
-  overflow: clip;   /* does not create a scroll area, so section 11 works */
+  overflow: clip;   /* does not create a scroll area, so section 12 works */
 }
 
 .hero-copy {
@@ -440,11 +476,17 @@ a {
 /* Screens whose content sits in a sheet at the bottom: the phone is anchored to
    its lower edge and the dimmed part above fades into the card. */
 .feature-media.from-bottom {
+  --fade: 34%;
   align-items: flex-end;
   height: calc(var(--w) * var(--show) + 32px);
   padding-bottom: 32px;
-  -webkit-mask-image: linear-gradient(transparent, #000 34%);
-  mask-image: linear-gradient(transparent, #000 34%);
+  -webkit-mask-image: linear-gradient(transparent, #000 var(--fade));
+  mask-image: linear-gradient(transparent, #000 var(--fade));
+}
+
+/* The habit list starts close to the cut, so this one fades sooner. */
+.feature.wide .feature-media.from-bottom {
+  --fade: 5%;
 }
 
 
@@ -633,7 +675,59 @@ a {
 }
 
 
-/* 10. Wider screens ======================================================== */
+/* 10. Privacy policy ======================================================= */
+
+.policy {
+  padding-block: 40px var(--section);
+}
+
+.policy h1 {
+  font-size: clamp(2rem, 8.4vw, 3rem);
+  line-height: 1.08;
+  font-weight: 700;
+}
+
+.policy-intro p {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.policy-text {
+  margin-top: 32px;
+}
+
+.policy-text section {
+  padding-block: 26px 28px;
+  border-top: 1px solid var(--line);
+}
+
+.policy-text h2 {
+  font-size: 1.1875rem;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.policy-text p {
+  margin-top: 10px;
+  max-width: 40em;
+  color: var(--muted);
+}
+
+.policy-links {
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.policy-links li {
+  padding-block: 8px;
+}
+
+
+/* 11. Wider screens ======================================================== */
 
 @media (min-width: 480px) {
   .pills {
@@ -653,13 +747,13 @@ a {
     --header: 60px;
   }
 
-  .languages {
-    font-size: 0.875rem;
-    margin-right: 12px;
+  .language-menu {
+    position: relative; /* with more room it opens right under the globe */
+    margin-right: 6px;
   }
 
-  .languages a {
-    min-width: 34px;
+  .language-menu ul {
+    right: 0;
   }
 
   .header-download {
@@ -797,6 +891,10 @@ a {
     padding-block: 136px 128px;
   }
 
+  .policy {
+    padding-top: 72px;
+  }
+
   .site-footer .wrap {
     grid-template-columns: 1fr auto;
     align-items: center;
@@ -807,9 +905,10 @@ a {
   }
 }
 
-/* Why Tanda and Questions share one grid: title left, content right. */
+/* Why Tanda, Questions and the policy share one grid: title left, content right. */
 @media (min-width: 1024px) {
-  .section .wrap {
+  .section .wrap,
+  .policy .wrap {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     gap: 56px;
@@ -823,32 +922,34 @@ a {
   .questions {
     margin-top: -14px;
   }
+
+  .policy-intro {
+    position: sticky;
+    top: calc(var(--header) + 72px);
+  }
+
+  .policy-text {
+    margin-top: 0;
+  }
+
+  .policy-text section:first-child {
+    padding-top: 8px;
+    border-top: 0;
+  }
 }
 
 
-/* 11. Motion =============================================================== */
+/* 12. Motion =============================================================== */
 
 /* Tied to scrolling, with no JavaScript. Browsers without support, and people
    who ask for reduced motion, get the finished page: nothing starts hidden. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .ring .value {
-      animation: fill-ring linear both;
-      animation-timeline: view();
-      animation-range: entry 100% cover 45%;
-    }
-
     .feature-media .phone {
       animation: settle linear both;
       animation-timeline: view();
       animation-range: entry 0% cover 40%;
     }
-  }
-}
-
-@keyframes fill-ring {
-  from {
-    stroke-dasharray: 0.01 100;
   }
 }
 

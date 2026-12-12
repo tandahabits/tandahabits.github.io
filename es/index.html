@@ -157,12 +157,15 @@
         <span>Tanda</span>
       </a>
       <nav aria-label="Idioma">
-        <ul class="languages">
-          <li><a href="/" hreflang="en" lang="en" aria-label="English">EN</a></li>
-          <li><a href="/es/" hreflang="es" lang="es" aria-label="Español" aria-current="page">ES</a></li>
-          <li><a href="/ca/" hreflang="ca" lang="ca" aria-label="Català">CA</a></li>
-          <li><a href="/fr/" hreflang="fr" lang="fr" aria-label="Français">FR</a></li>
-        </ul>
+        <details class="language-menu">
+          <summary aria-label="Idioma: Español"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.75"/><path d="M3.5 12h17M12 3.25c2.4 2.4 3.6 5.3 3.6 8.75s-1.2 6.35-3.6 8.75c-2.4-2.4-3.6-5.3-3.6-8.75s1.2-6.35 3.6-8.75Z"/></svg></summary>
+          <ul>
+            <li><a href="/" hreflang="en" lang="en">English</a></li>
+            <li><a href="/es/" hreflang="es" lang="es" aria-current="page">Español</a></li>
+            <li><a href="/ca/" hreflang="ca" lang="ca">Català</a></li>
+            <li><a href="/fr/" hreflang="fr" lang="fr">Français</a></li>
+          </ul>
+        </details>
       </nav>
       <a class="header-download" href="https://apps.apple.com/app/id6832764174">Descargar</a>
     </div>
@@ -212,16 +215,16 @@
             <text x="30" y="47">1/5</text>
           </svg>
           <h2><span>Toca para sumar.</span> <span>Mantén y listo.</span></h2>
-          <p>Un toque suma una repetición: un vaso de agua, una página más. Mantén pulsado y el hábito queda completado. ¿Te has pasado? En el contador puedes restar, reiniciar o saltar el día.</p>
+          <p>Toca un hábito de tu lista y sumas una repetición: un vaso de agua, una página más. Mantenlo pulsado y queda completado. ¿Te has pasado? En los tres puntos puedes restar, reiniciar o saltar el día.</p>
           <p>Los hábitos que hoy descansan pasan a una lista plegable, para que solo veas lo que toca.</p>
         </div>
-        <div class="feature-media from-bottom" style="--show: 1.34">
+        <div class="feature-media from-bottom" style="--show: 1.56">
           <div class="phone">
-            <img src="/assets/images/es/tanda-habit-repetition-counter.webp"
-                 srcset="/assets/images/es/tanda-habit-repetition-counter-600.webp 600w, /assets/images/es/tanda-habit-repetition-counter.webp 900w"
+            <img src="/assets/images/es/tanda-habit-tracker-ios-home.webp"
+                 srcset="/assets/images/es/tanda-habit-tracker-ios-home-600.webp 600w, /assets/images/es/tanda-habit-tracker-ios-home.webp 900w"
                  sizes="(min-width: 1154px) 300px, (min-width: 768px) 26vw, 268px"
                  width="900" height="1955" loading="lazy" decoding="async"
-                 alt="Contador rápido de Tanda, la app de control de hábitos: Leer en 8 de 10 repeticiones, con botones para sumar, restar, reiniciar y completar">
+                 alt="Lista de hábitos de Tanda: cada tarjeta muestra sus repeticiones, su línea de progreso y un botón de tres puntos, con Leer en 8 de 10, Beber agua en 6 de 8 y Correr en 1 de 1">
           </div>
         </div>
       </article>
@@ -344,7 +347,6 @@
       <div class="wrap">
         <div class="section-intro">
           <h2>Preguntas frecuentes</h2>
-          <p>¿Alguna otra duda? Escribe a <a class="text-link" href="mailto:cesc.maynes@gmail.com">cesc.maynes@gmail.com</a></p>
         </div>
         <div class="questions">
           <details>
@@ -417,5 +419,19 @@
     </footer>
 
   </div>
+  <script>
+    // Closes the language menu with a tap outside it or the Escape key.
+    (function (menu) {
+      document.addEventListener("pointerdown", function (event) {
+        if (!menu.contains(event.target)) menu.open = false;
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && menu.open) {
+          menu.open = false;
+          menu.querySelector("summary").focus();
+        }
+      });
+    })(document.querySelector(".language-menu"));
+  </script>
 </body>
 </html>

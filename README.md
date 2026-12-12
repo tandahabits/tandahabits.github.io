@@ -1,6 +1,6 @@
 # Web de Tanda
 
-Landing estática en inglés, castellano, catalán y francés. Es HTML y CSS sin compilación ni JavaScript: lo que hay en esta carpeta es lo que se publica en <https://tandahabits.github.io/>.
+Landing estática en inglés, castellano, catalán y francés. Es HTML y CSS sin compilación: lo que hay en esta carpeta es lo que se publica en <https://tandahabits.github.io/>.
 
 ```
 index.html            Inglés (idioma principal)
@@ -36,8 +36,7 @@ Cada captura tiene dos tamaños en WebP: `nombre.webp` (900 px de ancho) y `nomb
 
 | Archivo | Pantalla |
 | --- | --- |
-| `tanda-habit-tracker-ios-home` | Lista de hoy (portada) |
-| `tanda-habit-repetition-counter` | Contador rápido |
+| `tanda-habit-tracker-ios-home` | Lista de hoy (portada y primera función) |
 | `tanda-interactive-ios-widgets` | Widgets en la pantalla de inicio |
 | `tanda-rest-days-schedule` | Días activos y de descanso |
 | `tanda-weekday-weekend-reminders` | Recordatorios |
@@ -45,10 +44,14 @@ Cada captura tiene dos tamaños en WebP: `nombre.webp` (900 px de ancho) y `nomb
 
 Si la pantalla cambia, actualiza también el texto `alt` de la imagen en los cuatro `index.html`.
 
+## Idiomas
+
+El menú del globo y los enlaces del pie cambian de idioma a mano. Además, `index.html` (solo la inglesa) tiene un script corto que lleva a cada visitante a `/es/`, `/ca/` o `/fr/` si su dispositivo está en ese idioma. Si vienes de otra página de la web, no hace nada: así se puede elegir inglés. Sin JavaScript todo funciona igual, pero se entra en inglés.
+
 ## Política de privacidad
 
-Los cuatro archivos de `privacy/` son una copia de `PrivacyPolicySite/` del proyecto de la app. Cuando cambie la política, copia ahí los nuevos `en.html`, `es.html`, `ca.html` y `fr.html` con esos mismos nombres: cada idioma enlaza al suyo desde el pie de página.
+Los cuatro archivos de `privacy/` llevan el mismo texto legal que `PrivacyPolicySite/` del proyecto de la app, con el diseño de la web. Cuando cambie la política, cambia el texto y la fecha en los dos sitios. No copies los archivos encima, porque perderías el diseño.
 
 ## Cambiar textos
 
-Las preguntas frecuentes aparecen dos veces en cada `index.html`: en la página y en el bloque `application/ld+json` del `<head>`. Cambia las dos a la vez, porque Google pide que coincidan. El correo de soporte también sale dos veces por página: en la sección de preguntas y en el pie. Después, actualiza la fecha `lastmod` en `sitemap.xml`.
+Las preguntas frecuentes aparecen dos veces en cada `index.html`: en la página y en el bloque `application/ld+json` del `<head>`. Cambia las dos a la vez, porque Google pide que coincidan. El correo de soporte está en el enlace «Soporte» del pie de todas las páginas y en el apartado de contacto de la política de privacidad. Después, actualiza la fecha `lastmod` en `sitemap.xml`.

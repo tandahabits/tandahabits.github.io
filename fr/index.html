@@ -157,12 +157,15 @@
         <span>Tanda</span>
       </a>
       <nav aria-label="Langue">
-        <ul class="languages">
-          <li><a href="/" hreflang="en" lang="en" aria-label="English">EN</a></li>
-          <li><a href="/es/" hreflang="es" lang="es" aria-label="Español">ES</a></li>
-          <li><a href="/ca/" hreflang="ca" lang="ca" aria-label="Català">CA</a></li>
-          <li><a href="/fr/" hreflang="fr" lang="fr" aria-label="Français" aria-current="page">FR</a></li>
-        </ul>
+        <details class="language-menu">
+          <summary aria-label="Langue: Français"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.75"/><path d="M3.5 12h17M12 3.25c2.4 2.4 3.6 5.3 3.6 8.75s-1.2 6.35-3.6 8.75c-2.4-2.4-3.6-5.3-3.6-8.75s1.2-6.35 3.6-8.75Z"/></svg></summary>
+          <ul>
+            <li><a href="/" hreflang="en" lang="en">English</a></li>
+            <li><a href="/es/" hreflang="es" lang="es">Español</a></li>
+            <li><a href="/ca/" hreflang="ca" lang="ca">Català</a></li>
+            <li><a href="/fr/" hreflang="fr" lang="fr" aria-current="page">Français</a></li>
+          </ul>
+        </details>
       </nav>
       <a class="header-download" href="https://apps.apple.com/app/id6832764174">Télécharger</a>
     </div>
@@ -212,16 +215,16 @@
             <text x="30" y="47">1/5</text>
           </svg>
           <h2><span>Touche pour ajouter.</span> <span>Maintiens pour finir.</span></h2>
-          <p>Un appui ajoute une répétition : un verre d’eau, une page de plus. Maintiens le doigt et l’habitude est terminée. Une de trop ? Le compteur te permet d’en retirer une, de remettre à zéro ou de sauter le jour.</p>
+          <p>Touche une habitude de ta liste pour ajouter une répétition : un verre d’eau, une page de plus. Maintiens le doigt dessus et elle est terminée. Une de trop ? Les trois points te permettent d’en retirer une, de remettre à zéro ou de sauter le jour.</p>
           <p>Les habitudes au repos passent dans une liste repliable : tu ne vois que ce qui est prévu aujourd’hui.</p>
         </div>
-        <div class="feature-media from-bottom" style="--show: 1.34">
+        <div class="feature-media from-bottom" style="--show: 1.56">
           <div class="phone">
-            <img src="/assets/images/fr/tanda-habit-repetition-counter.webp"
-                 srcset="/assets/images/fr/tanda-habit-repetition-counter-600.webp 600w, /assets/images/fr/tanda-habit-repetition-counter.webp 900w"
+            <img src="/assets/images/fr/tanda-habit-tracker-ios-home.webp"
+                 srcset="/assets/images/fr/tanda-habit-tracker-ios-home-600.webp 600w, /assets/images/fr/tanda-habit-tracker-ios-home.webp 900w"
                  sizes="(min-width: 1154px) 300px, (min-width: 768px) 26vw, 268px"
                  width="900" height="1955" loading="lazy" decoding="async"
-                 alt="Compteur rapide de Tanda, l’app de suivi d’habitudes : Lire à 8 répétitions sur 10, avec des boutons pour ajouter, retirer, remettre à zéro et terminer">
+                 alt="Liste d’habitudes de Tanda : chaque carte affiche ses répétitions, sa ligne de progression et un bouton à trois points, avec Lire à 8 sur 10, Boire de l’eau à 6 sur 8 et Courir à 1 sur 1">
           </div>
         </div>
       </article>
@@ -344,7 +347,6 @@
       <div class="wrap">
         <div class="section-intro">
           <h2>Questions fréquentes</h2>
-          <p>Une autre question ? Écris à <a class="text-link" href="mailto:cesc.maynes@gmail.com">cesc.maynes@gmail.com</a></p>
         </div>
         <div class="questions">
           <details>
@@ -417,5 +419,19 @@
     </footer>
 
   </div>
+  <script>
+    // Closes the language menu with a tap outside it or the Escape key.
+    (function (menu) {
+      document.addEventListener("pointerdown", function (event) {
+        if (!menu.contains(event.target)) menu.open = false;
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && menu.open) {
+          menu.open = false;
+          menu.querySelector("summary").focus();
+        }
+      });
+    })(document.querySelector(".language-menu"));
+  </script>
 </body>
 </html>
